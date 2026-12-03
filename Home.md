@@ -1,3 +1,5 @@
+**中文** · [English](English) · [日本語](日本語)
+
 # 月光剧场 · Moonlight Theater
 
 原创角色绘画提示词生成器。在线使用：<https://yatsukirenka.github.io/MoonlightTheater/>
