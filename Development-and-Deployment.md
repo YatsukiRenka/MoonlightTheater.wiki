@@ -25,6 +25,7 @@ src/
   history/   history page, deletion, backup archives, local archive read/write
   images/    Images: endpoints, tasks, drawer, masonry grid, viewer, brush mask
   cloud/     Google sign-in, Drive, Cloud gallery
+  tools/     Tools page: denoise (WebGPU inference runs in a worker)
   ui/        shared controls, localization
   sky/       background star field and moon
 styles/      styles

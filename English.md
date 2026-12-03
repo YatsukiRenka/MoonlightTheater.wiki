@@ -16,6 +16,7 @@ The app is a static website with no backend. Prompt generation requires no keys.
 | Reference images, painting masks, and what to repaint | [[Reference Images and Inpainting]] |
 | Design API and filling in settings from an image or text | [[AI Autofill]] |
 | History, deletion and bulk management, backups, and the Cloud gallery | [[History and Backup]] |
+| How to use the denoise tool, presets and browser requirements | [[Tools]] |
 | Where data is stored and where it is sent | [[Privacy and Security]] |
 | Directory structure, tests, builds, GitHub Pages, and browser support | [[Development and Deployment]] |
 

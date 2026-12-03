@@ -11,6 +11,7 @@ See the full terms in the in-app [Privacy](https://yatsukirenka.github.io/Moonli
 | API settings and API keys | Browser `localStorage`, in plaintext |
 | Google Drive access token | Current tab’s `sessionStorage`, cleared when the tab is closed, authorization expires (after about 1 hour), or you disconnect |
 | Gemini (Google OAuth) access token | Current page memory only. Reauthorization is required after a refresh |
+| Images processed on the Tools page | Processed in this device’s memory and GPU only, never uploaded; stored in image history only when you choose “Save to history” |
 | Cloud gallery key (optional) | Stored in `IndexedDB` when “Remember gallery passphrase on this device” is selected. Derived from the passphrase and non-exportable. The passphrase itself is never stored |
 | Cloud gallery, full backup | Your own Google Drive, encrypted in the browser before upload |
 

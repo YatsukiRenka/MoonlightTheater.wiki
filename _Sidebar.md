@@ -7,6 +7,7 @@
 - [[参考图与局部重画]]
 - [[AI 填写]]
 - [[历史与备份]]
+- [[工具]]
 - [[隐私与安全]]
 - [[开发与部署]]
 
@@ -19,6 +20,7 @@
 - [[Reference Images and Inpainting]]
 - [[AI Autofill]]
 - [[History and Backup]]
+- [[Tools]]
 - [[Privacy and Security]]
 - [[Development and Deployment]]
 
@@ -31,5 +33,6 @@
 - [[参照画像と部分再描画]]
 - [[AI 自動入力]]
 - [[履歴とバックアップ]]
+- [[ツール]]
 - [[プライバシーとセキュリティ]]
 - [[開発とデプロイ]]

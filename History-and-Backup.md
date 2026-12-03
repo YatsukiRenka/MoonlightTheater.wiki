@@ -36,7 +36,7 @@ Each tab on the History page has “Manage”:
 
 ## Export and import
 
-- **Export history**: Creates a plaintext `.mlhistory` file containing prompts, associated materials, and local images. For images stored only in the cloud, it exports thumbnails and Drive file references.
+- **Export history**: Creates a plaintext `.mlhistory` file containing prompts, associated materials, and local images. For images stored only in the cloud, it exports the previews kept on this device and Drive file references.
 - **Import history**: Merges the backup into the current device. For records with the same ID, the local version is kept. The result is subject to the local retention limits.
 
 ## Google Drive
@@ -57,11 +57,11 @@ Data is encrypted in the browser before upload. Each backup creates a separate v
 - If authorization expires or you sign in again, the gallery remains unlocked and does not require the passphrase again. After refreshing the page, you must enter the passphrase again unless “Remember gallery passphrase on this device” is selected.
 - When selected, the device stores in `IndexedDB` a non-exportable key derived from the passphrase, not the passphrase itself. After a page refresh, the gallery unlocks automatically as long as authorization is valid. The key is deleted when you click “Lock gallery” or “Disconnect”.
 - Automatic sync is off by default. You can set it to run every 1 to 1440 minutes (15 minutes by default). The page must stay open and authorization must remain valid.
-- Sync downloads only record details and thumbnails with a longest edge of 320 pixels. Opening an image loads a 1280-pixel preview. Click “View original” or “Download original” to retrieve the original file.
+- Sync downloads record details and previews with a longest edge of 1280 pixels, which the gallery and the viewer show directly. Click “View original” or “Download original” to retrieve the original file. Thumbnails of 320 pixels synced earlier are replaced by previews in later syncs as local space allows, and the sync result says how many were replaced.
 - Loaded previews and originals remain in memory while the gallery is unlocked (48 MiB for previews and 96 MiB for originals). If a limit is exceeded, the least recently viewed items are cleared first. Reopening cached previews and originals does not download them again.
 - “Size” in the preview shows the original dimensions returned by the image-generation API. For older images without recorded dimensions, the dimensions appear only after you click “View original”.
 - With automatic sync enabled, new images are first saved as originals, then encrypted and uploaded in the background. If upload fails, the original remains on this device. The local original is replaced only after each batch of cloud originals passes the integrity check.
-- “Replace local originals with thumbnails” frees space on this device for existing records.
+- “Replace local originals with previews” frees space on this device for existing records.
 - Sync does not remove originals that exist only on this device.
 
 ### Site maintainer configuration
