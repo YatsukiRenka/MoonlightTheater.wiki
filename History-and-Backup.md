@@ -12,7 +12,7 @@ By default, the app keeps the latest 100 prompt records and 30 image batches, wi
 ## Deletion
 
 - You can delete prompt records and entire image batches. Use the delete action on each row of the History page, in the masonry view in the Images drawer, or in the viewer.
-- Before deletion, a confirmation states the number of items. Deleted items cannot be restored.
+- Before deletion, a confirmation states the number of items. The deletion itself cannot be undone.
 - Images can only be deleted as a whole batch. You cannot delete just one image from a batch.
 - Deleting a prompt record does not also delete its generated images or change their ratings.
 - Image ratings are not cleared when images are deleted. Ratings remain if records are restored from the cloud or a backup.
@@ -31,8 +31,16 @@ Each tab on the History page has “Manage”:
 
 - Select records. Shift-click to select a range. “Select all” applies to the current search and filter results.
 - “Delete selected”.
-- You can rate prompt records or clear their ratings in batches. You can download images in batches.
+- You can rate prompt records or clear their ratings in batches.
 - Press Esc or click “Done” to exit.
+
+### Download images
+
+In “History → Images → Manage”, select the batches you want and click “Download selected”. One image downloads as its own file. A selection of two or more images is packed as `moonlight-images-YYYYMMDD-HHMMSS.zip`, using the local download time. Entries follow the order on screen, newest batch first, with images in their original order within each batch.
+
+Each entry is named `moonlight-YYYYMMDD-HHMMSS-<seed>-<frame>.<ext>`. The name uses the batch’s local time, a filename-safe seed, the image’s position starting at 1, and the original format’s extension. Duplicate names get `-2`, `-3`, and so on before the extension. Each ZIP stays under 2 GiB including headers and contains up to 65,000 entries. Larger selections download as separate ZIP files ending in `-part1.zip`, `-part2.zip`, and so on.
+
+For images stored in Drive, connect Drive and unlock the Cloud gallery to include their originals. Unavailable originals are skipped and reported. While packing, the button shows progress. Click “Cancel” to stop before any file downloads and keep your selection.
 
 ## Export and import
 
@@ -43,20 +51,25 @@ Each tab on the History page has “Manage”:
 
 Under “Settings → Storage & Backup”, click “Sign in with Google” and authorize access. The authorization scope is `drive.appdata` (the app-specific hidden directory).
 
-- The access token is stored in the current tab’s `sessionStorage`. The connection persists after refreshing the page. The token is cleared when the tab is closed, authorization expires, or you click “Disconnect”.
-- Google web authorization expires after about 1 hour and cannot renew automatically. After it expires, click “Sign in with Google” again. Google skips the account picker for previously authorized accounts.
+- The access token is stored in the current tab’s `sessionStorage`. Refreshing the page preserves the session. Closing the tab or clicking “Disconnect” clears it.
+- A Google Drive access token lasts about 1 hour. With the default settings, click “Sign in with Google” again after authorization expires.
+- With “Keep me signed in” enabled under “Google Drive backup”, the open page requests a new token for the same account about 5 minutes before expiry. A Google window may briefly appear. If the browser blocks it or the tab was hidden, the app can retry when you return to the page. If the app is waiting for renewal, click or tap the page to try again. Cloud operations pause once the old token expires.
+- If the retry fails or the original Drive account cannot be verified, sign in again. A renewal is accepted only for the same Drive account. Signing out of Google or revoking the grant also requires signing in again.
 - To change accounts while connected, click “Switch Google account”. Closing the sign-in window before finishing does not affect the current connection.
 
 ### Full backup
 
 Data is encrypted in the browser before upload. Each backup creates a separate version that can restore prompts and local image records. Restoring requires that backup’s passphrase. On another device, sign in to the same Google account, select a backup, and enter its passphrase to merge and restore it. Image-generation keys, OAuth tokens, and API settings are not included in backups.
 
+The Drive backup list shows the newest backups first, with each backup’s local date, time and size, the total size, and a “Latest” tag on the newest backup. Use “Refresh” to reload it. Select one backup for “Merge restore”, or select one or more and choose “Delete selected”. Confirm permanent deletion in the dialog. Google Drive has no trash for these app-specific backup files. This leaves the Cloud gallery and local history intact.
+
 ### Cloud gallery
 
 - After connecting to Drive, unlock “Cloud gallery”. Use the same gallery passphrase on all devices.
-- If authorization expires or you sign in again, the gallery remains unlocked and does not require the passphrase again. After refreshing the page, you must enter the passphrase again unless “Remember gallery passphrase on this device” is selected.
+- Renewing authorization in the same tab keeps the gallery unlocked. After refreshing the page, you must enter the passphrase again unless “Remember gallery passphrase on this device” is selected.
 - When selected, the device stores in `IndexedDB` a non-exportable key derived from the passphrase, not the passphrase itself. After a page refresh, the gallery unlocks automatically as long as authorization is valid. The key is deleted when you click “Lock gallery” or “Disconnect”.
 - Automatic sync is off by default. You can set it to run every 1 to 1440 minutes (15 minutes by default). The page must stay open and authorization must remain valid.
+- Use “Sync now” in the Cloud gallery settings to run a sync by hand. When automatic sync is enabled, the same button appears in “History → Images”. Drive must be connected and the gallery unlocked. Wait for any pending authorization renewal first. Manual sync waits for queued uploads before merging cloud records, then shows the result.
 - Sync downloads record details and previews with a longest edge of 1280 pixels, which the gallery and the viewer show directly. Click “View original” or “Download original” to retrieve the original file. Thumbnails of 320 pixels synced earlier are replaced by previews in later syncs as local space allows, and the sync result says how many were replaced.
 - Loaded previews and originals remain in memory while the gallery is unlocked (48 MiB for previews and 96 MiB for originals). If a limit is exceeded, the least recently viewed items are cleared first. Reopening cached previews and originals does not download them again.
 - “Size” in the preview shows the original dimensions returned by the image-generation API. For older images without recorded dimensions, the dimensions appear only after you click “View original”.

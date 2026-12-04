@@ -2,35 +2,31 @@
 
 ## References
 
-Below the row with the Generate button in the image drawer, **References** lets you add multiple PNG, JPEG, or WebP images with **Add reference images**. Reference images stay in the list until you remove them.
+Select an image API and model in the drawer, then use **Add reference images** under **References**, just below the **Generate** row. On a computer, you can also paste an image while the drawer is open or drop it onto **References**. Reference images stay in the list until you remove them. Supported formats, file sizes and the number of images depend on the model. See [[Image Generation]] for the limits by provider. Some models require at least one reference, and others disable the picker.
 
-**Draw the character in the reference image** (shown when references are present, on by default): Adds “Draw the character shown in the reference image; her appearance follows the reference. The text below only adds the outfit, pose and art style.” before the prompt. Without this sentence, models often draw a different person based on the full prompt, and the reference image has little effect. Turn this option off when the reference image is for its art style or outfit rather than the character.
+**Draw the character in the reference image** (shown when references are present, on by default) adds “Draw the character shown in the reference image; her appearance follows the reference. The text below only adds the outfit, pose and art style.” before the prompt. Turn it off when an image is there as a style or clothing reference.
 
 This sentence belongs to that image generation job. It is included in history, retries, and **Copy prompt** in the viewer. The prompt in Studio stays unchanged.
 
-Reference images work without a mask.
+Reference images work without a mask. NovelAI uses a single reference as the starting image for img2img and shows **Image-to-image strength** when the image is attached.
 
 ## Inpainting
 
-Redraw only part of a reference image while keeping the rest unchanged. This applies to the first reference image.
+To redraw part of an image, add it as the first reference. The drawer offers mask editing for OpenAI Images and for a **Custom endpoint** using the OpenAI Images protocol with a working edits endpoint. Other protocols hide the editing controls.
 
 1. Click **Paint an edit area** on the reference image row.
 2. Use your finger or mouse to paint the area you want to change. Tools include a brush, eraser, five brush sizes, undo for one stroke, and clear.
-3. Under **What to redraw**, check the setting rows to include in the painted area, for example, only **Outfit**. You can also add a sentence under **Additional instructions**.
+3. Under **What to redraw**, choose the settings to include, for example, only **Outfit**, or enter **Additional instructions**. You can also do both.
 4. Click **Done**, then **Generate**.
 
-The prompt sent for this type of job is “Repaint only the area of the reference image marked by the mask; keep everything else exactly as in the reference. In the masked area draw:” followed by the content you selected. It does not send the full character prompt or the sentence “Draw the character shown in the reference image; her appearance follows the reference. The text below only adds the outfit, pose and art style.” No request is sent if you select no content.
+With a mask active, the job prompt asks the model to repaint the masked area and preserve the rest. It includes only the selected settings and your additional instructions. **Draw the character in the reference image** is disabled while the mask is active. You need at least one setting or a written instruction to generate.
 
 ### How it works
 
-Testing with `gpt-image-2.5-sunburst` shows that it treats the mask as a prompt, not as a hard boundary:
-
-- If the prompt describes the entire character, the whole image is redrawn. Inpainting therefore sends only the content you selected.
-- Selecting **Outfit** replaces the entire outfit, even if you painted only the skirt. To change just a small area, specify that in **Additional instructions**, for example, “Replace it only with a white tiered mini skirt.”
-- The face, hairstyle, and pose are usually preserved when the prompt describes only the outfit.
+How closely the model follows the mask varies. Selecting **Outfit** describes the whole outfit, so the model may replace more than the painted skirt. To change just the skirt, leave **Outfit** unselected and describe the change under **Additional instructions**, for example, “Replace only the skirt with a white tiered mini skirt.”
 
 ### Upload a mask
 
-You can also select **Mask** or **Markup** under **Advanced image settings → Local editing (optional)** and upload a transparent PNG with the same dimensions as the first reference image. You must also select **What to redraw** when uploading a mask. Uploading and painting replace each other.
+Under **Advanced image settings → Local editing (optional)**, choose **Mask** and upload a transparent PNG under 4 MiB with the same dimensions as the first reference. Then set **What to redraw**. Painting a mask and uploading one replace each other. The drawer also offers **Markup** on the GPT Image 2.5 and 2.6 Sunburst/Flare models. That option accepts a marked-up transparent PNG with the same size limits and uses the regular prompt.
 
-A painted mask stays only on the current page and is sent to the selected image API with the generation job. Replacing the first reference image automatically cancels the mask.
+A painted mask stays only on the current page and is sent to the selected image API with the generation job. Removing or replacing the first reference image clears the mask.

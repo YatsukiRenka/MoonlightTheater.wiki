@@ -7,7 +7,7 @@ Give the model an image, a one-sentence description, or both, and let it fill ou
 AI Autofill uses the API under “Settings → Design API”, managed separately from the image API.
 
 - Choose OpenAI, Gemini, or a custom endpoint with a compatible format.
-- Enter the key, select “Verify and load models”, choose a default assistant model, and save.
+- For an API that lists models, enter the key and any required endpoint details. The editor verifies the connection automatically when you finish editing the fields. You can also click “Verify and load models”. Choose a default assistant model to save the connection automatically, then click “Done” to close the editor.
 - When adding an official OpenAI or Gemini Design API, you can select “Reuse an image API key” to avoid entering it again. After saving, each API manages its key separately.
 - For a custom endpoint, enter the full chat request URL, such as `https://gateway.example/v1/chat/completions` or `https://gateway.example/v1beta/models/{model}:generateContent`. If there is no model-list URL, enter the model ID directly.
 

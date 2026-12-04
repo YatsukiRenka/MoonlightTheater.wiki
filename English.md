@@ -4,20 +4,20 @@
 
 An original-character art prompt generator. Use it online at <https://yatsukirenka.github.io/MoonlightTheater/>.
 
-The app is a static website with no backend. Prompt generation requires no keys. All data is stored in your browser. Requests for image generation and AI Autofill are sent directly from your browser to the endpoints you configure.
+The app is a static website with no backend. Prompt generation requires no keys. Your work stays in your browser by default. Requests for image generation and AI Autofill go directly from your browser to the endpoints you configure.
 
 ## Documentation
 
 | Topic | Page |
 | --- | --- |
-| Studio, locking and drawing, seeds, and the moon | [[User Guide]] |
-| Entries, weights, generation rules, imports and exports, and library file formats | [[Library]] |
-| API settings, differences between models, custom gateways, and cost display | [[Image Generation]] |
+| Studio, locking and drawing, seeds, the moon, and sharing characters | [[User Guide]] |
+| Entries, weights, proportions and backgrounds, generation rules, and imports and exports | [[Library]] |
+| Image providers, model options, custom endpoints, and cost display | [[Image Generation]] |
 | Reference images, painting masks, and what to repaint | [[Reference Images and Inpainting]] |
 | Design API and filling in settings from an image or text | [[AI Autofill]] |
-| History, deletion and bulk management, backups, and the Cloud gallery | [[History and Backup]] |
+| History, bulk management and ZIP downloads, Drive backups, and the Cloud gallery | [[History and Backup]] |
 | How to use the denoise tool, presets and browser requirements | [[Tools]] |
-| Where data is stored and where it is sent | [[Privacy and Security]] |
+| Data storage and transmission, and anonymous page counts | [[Privacy and Security]] |
 | Directory structure, tests, builds, GitHub Pages, and browser support | [[Development and Deployment]] |
 
 ## Get started in three steps

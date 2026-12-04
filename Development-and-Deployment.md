@@ -19,14 +19,24 @@ assets/      fonts, images
 vendor/      third-party code
 src/
   app.mjs    entry point
+  analytics.mjs  anonymous GoatCounter page counts
   engine/    draw engine, design library read/write and upgrades
-  studio/    Studio: character sheet, row editor, AI Autofill
+  studio/    Studio, character sheet, row editor, AI Autofill, shared-character import
   library/   Library page
   history/   history page, deletion, backup archives, local archive read/write
-  images/    Images: endpoints, tasks, drawer, masonry grid, viewer, brush mask
+    history-download.mjs  original-image downloads and ZIP batching
+    zip-store.mjs         builds ZIP archives without compression
+  images/    endpoints, tasks, drawer, masonry grid, viewer, brush mask
+    providers/            xAI, MiniMax, Seedream, DashScope, and NovelAI adapters
+    image-providers.mjs   provider registry
+    image-share-link.mjs  character share-link encoding and decoding
+    prompt-background.mjs  background handling for transparent image requests
   cloud/     Google sign-in, Drive, Cloud gallery
+    drive-renewal.mjs  Drive access-token renewal
+    drive-history.mjs  Drive backup and gallery file operations
   tools/     Tools page: denoise (WebGPU inference runs in a worker)
   ui/        shared controls, localization
+    settings-save.mjs  inline settings save status
   sky/       background star field and moon
 styles/      styles
 tools/       build scripts and deployment manifest
@@ -45,11 +55,11 @@ npm run build     # generates dist/, the content deployed to GitHub Pages
 
 `tools/site-assets.mjs` lists every file to deploy. The build copies only files in the list. Add new modules or styles to the list. Tests check that all files referenced by pages, styles, and modules are in the list.
 
-After changing interface text, rebuild the Chinese font subset. See `assets/fonts/README.md` for steps.
+After changing interface text, rebuild the self-hosted Noto Serif SC text subset (`noto-serif-sc-text.woff2`). Its character input includes the HTML pages, the design-library data, translations, non-test modules, and styles. See `assets/fonts/README.md` for the source files and rebuild commands.
 
 ## Modify the official design library
 
-When changing `library/official.json`, also increment `profileVersion` and copy the previous version to `library/releases/<旧版本>.json`. Browsers with a saved old version use this file to check whether the user changed the design library, then decide whether to update automatically or merge. `engine-golden-v2.json` records the prompt for a set of selections. Regenerate it if the prompt format changes.
+When changing `library/official.json`, also increment `profileVersion` and copy the previous version to `library/releases/<previous-version>.json`. Browsers with a saved old version use this file to check whether the user changed the design library, then decide whether to update automatically or merge. `engine-golden-v2.json` records the prompt for a set of selections. Regenerate it if the prompt format changes.
 
 ## GitHub Pages deployment
 

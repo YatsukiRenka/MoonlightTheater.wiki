@@ -4,9 +4,11 @@ The library contains all materials used to draw characters: entries, palettes, a
 
 ## Built-in content
 
-Current official version 0.2.2: 25 settings rows, 384 entries, 105 palettes, 17 art styles, and 8 presentation formats.
+The current official version is 0.2.3, with 26 settings rows, 387 entries, 105 palettes, 16 art styles, and 8 presentation formats.
 
 Palettes are predefined sets, not colors chosen at random. Some use data from Sanzo Wada’s *A Dictionary of Color Combinations*. Sources and licenses are in the repository’s `library/` directory.
+
+Starting in 0.2.3, the full-body, half-body, and bust single-figure presentations allow plain backgrounds, including leaving the background unspecified. Proportions are selected independently of the art style. See [[User Guide]] for available choices and restrictions.
 
 ## Editing
 
@@ -34,6 +36,10 @@ When a new official library version is available:
 - If you have changed it, a dialog offers “Update library” or “Not now”. Updating merges your changes into the new version and lists anything that could not be merged. After you select “Not now”, the dialog will not appear again, and the entry point remains on the “Library” page.
 
 Updates do not change existing history records. The current character on screen is carried over to the new version, preserving its number, rating, prompt edits, and locks.
+
+Version 0.2.3 retires the built-in chibi art style. When an old character is brought into the new library for editing, the old chibi style moves to the default art style and “Chibi, two heads tall”. A saved chibi art style preference migrates the same way and keeps its art style lock. If the new library lacks the two-head entry, it uses that library’s default proportions. If a locked build conflicts with two-head proportions, unlock that row or choose compatible proportions. Existing history records retain their library version and saved prompt. If you edited the old chibi style, a merge update can keep it as a custom style.
+
+Saved white backgrounds remain selected. Older characters with no saved proportions use standard proportions.
 
 ## File format
 
